@@ -11,7 +11,6 @@
 
 class CostModelProcess {
 private:
-    SortUtils sort_utils;
     int max_useful_depth;
     double fork_cost;
     double sort_coefficient = 1.0;

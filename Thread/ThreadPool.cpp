@@ -28,7 +28,7 @@ void ThreadPool::worker_loop() {
 }
 
 ThreadPool::ThreadPool() {
-    auto num_cores = std::thread::hardware_concurrency() - 1;
+    auto num_cores = std::thread::hardware_concurrency();
     for (auto i = 0; i < num_cores; i++) {
         workers.emplace_back([this]{ worker_loop(); });
     }

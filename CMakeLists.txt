@@ -12,4 +12,6 @@ add_executable(MasterProcess main.cpp
         Process/CostModelProcess.h
         SortUtils.h
         Thread/ThreadPool.cpp
-        Thread/ThreadPool.h)
+        Thread/ThreadPool.h
+        Thread/ParallelSortThread.cpp
+        Thread/ParallelSortThread.h)

@@ -9,7 +9,7 @@
 #include <vector>
 
 struct SortUtils {
-    void merge(int *begin, int *mid, int *end)  {
+    static void merge(int *begin, int *mid, int *end)  {
         std::vector<int> temp;
         temp.reserve(std::distance(begin, end));
 
@@ -33,7 +33,7 @@ struct SortUtils {
         std::ranges::move(temp, begin);
     }
 
-    void merge_sort(int* begin, int* end)  {
+    static void merge_sort(int* begin, int* end)  {
         size_t size = end - begin;
         if (size <= 1) return;
 

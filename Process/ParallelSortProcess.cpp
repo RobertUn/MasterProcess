@@ -9,7 +9,7 @@ void ParallelSortProcess::parallel_sort(int* begin, int* end, int* counter, int 
     int* mid = begin + size / 2;
 
     if (!cost_model.should_spawn(size, depth)) {
-        sort_utils.merge_sort(begin, end);
+        SortUtils::merge_sort(begin, end);
         return;
     }
 
@@ -36,5 +36,5 @@ void ParallelSortProcess::parallel_sort(int* begin, int* end, int* counter, int 
 
     waitpid(left, nullptr, 0);
     waitpid(right, nullptr, 0);
-    sort_utils.merge(begin, mid, end);
+    SortUtils::merge(begin, mid, end);
 }

@@ -18,7 +18,6 @@
 
 class ParallelSortProcess {
 private:
-    SortUtils sort_utils;
     CostModelProcess cost_model;
 
 public:

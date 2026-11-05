@@ -9,17 +9,19 @@
 #include "Process/ParallelSortProcess.h"
 
 #include "Thread/ThreadPool.h"
+#include "Thread/ParallelSortThread.h"
 
 
 
 int main() {
     std::setlocale(LC_ALL, "");
 
-    // std::vector<int> base_arr(5'000'000);
-    // std::generate(base_arr.begin(), base_arr.end(), std::rand);
-    // SharedMemoryArray arr1(base_arr);
-    // std::vector<int> arr2 = base_arr;
-    // std::vector<int> arr3 = base_arr;
+    std::vector<int> base_arr(5'000'000);
+    std::generate(base_arr.begin(), base_arr.end(), std::rand);
+    SharedMemoryArray arr1(base_arr);
+    std::vector<int> arr2 = base_arr;
+    std::vector<int> arr3 = base_arr;
+    std::vector<int> arr4 = base_arr;
     //
     // SortUtils sort_utils;
     // auto start3 = std::chrono::steady_clock::now();
@@ -32,18 +34,18 @@ int main() {
     // else {
     //     std::cout << "[ ERROR ] Merge sort failed to sort!\n";
     // }
-    //
-    // ParallelSortProcess parallel_sort;
-    // auto start1 = std::chrono::steady_clock::now();
-    // parallel_sort.parallel_sort(arr1.get_begin(), arr1.get_end(), arr1.get_counter());
-    // auto end1 = std::chrono::steady_clock::now();
-    // auto time1 = std::chrono::duration_cast<std::chrono::milliseconds>(end1 - start1).count();
-    // if (std::is_sorted(arr1.get_begin(), arr1.get_end())) {
-    //     std::cout << "[ SUCCESS ] Parallel Sort: " << time1 << " ms / total process: " << *arr1.get_counter() << "\n";
-    // }
-    // else {
-    //     std::cout << "[ ERROR ] Parallel Sort failed to sort!\n";
-    // }
+
+    ParallelSortProcess parallel_sort;
+    auto start1 = std::chrono::steady_clock::now();
+    parallel_sort.parallel_sort(arr1.get_begin(), arr1.get_end(), arr1.get_counter());
+    auto end1 = std::chrono::steady_clock::now();
+    auto time1 = std::chrono::duration_cast<std::chrono::milliseconds>(end1 - start1).count();
+    if (std::is_sorted(arr1.get_begin(), arr1.get_end())) {
+        std::cout << "[ SUCCESS ] Parallel Sort with process: " << time1 << " ms / total process: " << *arr1.get_counter() << "\n";
+    }
+    else {
+        std::cout << "[ ERROR ] Parallel Sort with process failed to sort!\n";
+    }
     //
     // auto start2 = std::chrono::steady_clock::now();
     // std::sort(arr2.begin(), arr2.end());
@@ -56,11 +58,17 @@ int main() {
     //     std::cout << "[ ERROR ] Standard std::sort failed to sort!\n";
     // }
 
-    ThreadPool tp;
-
-    for (int i = 0; i < 5; i++) {
-        tp.submit([i]{ std::cout << i << " on " << std::this_thread::get_id() << "\n"; });
+    ParallelSortThread parallel_sort_thread;
+    auto start4 = std::chrono::steady_clock::now();
+    parallel_sort_thread.parallel_sort(&*begin(arr4), &*end(arr4));
+    auto end4 = std::chrono::steady_clock::now();
+    auto time4 = std::chrono::duration_cast<std::chrono::milliseconds>(end4 - start4).count();
+    if (std::is_sorted(arr4.begin(), arr4.end())) {
+        std::cout << "[ SUCCESS ] Parallel Sort with thread: " << time4 << " ms\n";
     }
-    
+    else {
+        std::cout << "[ ERROR ] Parallel Sort with thread failed to sort!\n";
+    }
+
     return 0;
 }

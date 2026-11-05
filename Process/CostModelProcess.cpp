@@ -21,7 +21,7 @@ CostModelProcess::CostModelProcess() {
     std::vector<int> base_arr(10'000);
     std::ranges::generate(base_arr, std::rand);
     auto start_sort = std::chrono::high_resolution_clock::now();
-    sort_utils.merge_sort(&*base_arr.begin(), &*base_arr.end());
+    SortUtils::merge_sort(&*base_arr.begin(), &*base_arr.end());
     auto end_sort = std::chrono::high_resolution_clock::now();
     double sort_time = std::chrono::duration<double, std::micro>(end_sort - start_sort).count();
     sort_coefficient = sort_time / (10000 * std::log2(10000));
