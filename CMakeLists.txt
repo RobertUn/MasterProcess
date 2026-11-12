@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(MasterProcess main.cpp
         GPU/Start.h
+        GPU/MatrixMulti.h
+        GPU/MatrixMulti.cpp
         #        MASTER_PROCESS
         #        MasterProcess/Process/SharedMemoryArray.cpp
         #        MasterProcess/Process/SharedMemoryArray.h
