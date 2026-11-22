@@ -6,6 +6,8 @@
 #define MASTERPROCESS_THREADPOOL_H
 
 #include <thread>
+#include <condition_variable>
+#include <mutex>
 #include <vector>
 #include <queue>
 #include <functional>

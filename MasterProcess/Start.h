@@ -22,13 +22,13 @@ namespace MasterProcess {
     int start() {
         std::setlocale(LC_ALL, "");
 
-        std::vector<int> base_arr(5'000'000);
+        std::vector<int> base_arr(100'000'000);
         std::generate(base_arr.begin(), base_arr.end(), std::rand);
         SharedMemoryArray arr1(base_arr);
         std::vector<int> arr2 = base_arr;
         std::vector<int> arr3 = base_arr;
         std::vector<int> arr4 = base_arr;
-        //
+
         // SortUtils sort_utils;
         // auto start3 = std::chrono::steady_clock::now();
         // sort_utils.merge_sort(&*arr3.begin(), &*arr3.end());
@@ -52,17 +52,7 @@ namespace MasterProcess {
         else {
             std::cout << "[ ERROR ] Parallel Sort with process failed to sort!\n";
         }
-        //
-        // auto start2 = std::chrono::steady_clock::now();
-        // std::sort(arr2.begin(), arr2.end());
-        // auto end2 = std::chrono::steady_clock::now();
-        // auto time2 = std::chrono::duration_cast<std::chrono::milliseconds>(end2 - start2).count();
-        // if (std::is_sorted(arr2.begin(), arr2.end())) {
-        //     std::cout << "[ SUCCESS ] Standard std::sort: " << time2 << " ms\n";
-        // }
-        // else {
-        //     std::cout << "[ ERROR ] Standard std::sort failed to sort!\n";
-        // }
+
         ParallelSortThread parallel_sort_thread;
         auto start4 = std::chrono::steady_clock::now();
 
@@ -75,6 +65,17 @@ namespace MasterProcess {
         }
         else {
             std::cout << "[ ERROR ] Parallel Sort with thread failed to sort!\n";
+        }
+
+        auto start2 = std::chrono::steady_clock::now();
+        std::sort(arr2.begin(), arr2.end());
+        auto end2 = std::chrono::steady_clock::now();
+        auto time2 = std::chrono::duration_cast<std::chrono::milliseconds>(end2 - start2).count();
+        if (std::is_sorted(arr2.begin(), arr2.end())) {
+            std::cout << "[ SUCCESS ] Standard std::sort: " << time2 << " ms\n";
+        }
+        else {
+            std::cout << "[ ERROR ] Standard std::sort failed to sort!\n";
         }
 
         return 0;

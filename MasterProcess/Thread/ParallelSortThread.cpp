@@ -32,7 +32,7 @@ namespace MasterProcess {
             }
         });
 
-        thread_pool.submit([=]() {
+        thread_pool.submit([=, this]() {
             sort_range(begin, mid, counter, my_done);
         });
         // thread_pool.submit([=]() {
