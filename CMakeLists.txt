@@ -20,6 +20,7 @@ add_executable(MasterProcess
         MasterProcess/Process/ParallelSortProcess.h
         MasterProcess/Process/SharedMemoryArray.cpp
         MasterProcess/Process/SharedMemoryArray.h
+        MPI/MaregeSort.h
 )
 
 target_link_libraries(MasterProcess PRIVATE MPI::MPI_CXX)
